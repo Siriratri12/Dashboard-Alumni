@@ -2,6 +2,7 @@
 // หรือ app/api/alumni/campus-faculty-major/route.js (สำหรับ App Router)
 
 import { NextResponse } from "next/server";
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {

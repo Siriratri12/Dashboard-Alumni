@@ -1,6 +1,6 @@
-
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
@@ -33,7 +33,7 @@ export async function GET() {
       });
     });
 
-    const treemapData = Object.values(grouped).map(campus => {
+    const treemapData = Object.values(grouped).map((campus) => {
       campus.children.sort((a, b) => a.name.localeCompare(b.name));
       return campus;
     });
@@ -41,6 +41,9 @@ export async function GET() {
     return NextResponse.json(treemapData);
   } catch (error) {
     console.error("API error:", error);
-    return NextResponse.json({ error: "Database query failed" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Database query failed" },
+      { status: 500 },
+    );
   }
 }
