@@ -1,12 +1,15 @@
 export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
-import { mysqlPool } from "@/utils/db";
+// 1. เปลี่ยนการ import จาก mysqlPool เป็น getDb
+import { getDb } from "@/utils/db";
 
 export async function GET() {
   try {
-    const promisePool = mysqlPool.promise();
+    // 2. เรียกใช้งานผ่าน getDb()
+    // (ถ้าใน utils/db.js คุณใช้ mysql2/promise แล้ว ไม่ต้องมี .promise() อีก)
+    const db = getDb();
 
-    const [rows] = await promisePool.query(`
+    const [rows] = await db.query(`
       SELECT
         campus_name_thai,
         department_name_thai
