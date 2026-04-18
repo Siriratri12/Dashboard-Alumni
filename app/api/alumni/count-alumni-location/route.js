@@ -1,10 +1,10 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
-export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
     const apiResponse = await fetch(
-      "https://api2.oas.psu.ac.th/api/count-alumni-location"
+      "https://api2.oas.psu.ac.th/api/count-alumni-location",
     );
     if (!apiResponse.ok) {
       throw new Error(`API call failed: ${apiResponse.statusText}`);
@@ -104,7 +104,7 @@ export async function GET() {
     console.error("API route error:", error);
     return NextResponse.json(
       { error: "Failed to process location data" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
